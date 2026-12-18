@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>AdMesh | Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5fb;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            padding: 40px 6%;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .status {
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #dc2626;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        a { text-decoration: none; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>AdMesh</h2>
+
+    <form th:action="@{/logout}" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button type="submit">Logout</button>
+
+    </form>
+</header>
+
+<div class="container">
+
+    <h1>Applicant Dashboard</h1>
+
+    <h3>
+        Welcome,
+        <span th:text="${user.fullName}"></span>!
+    </h3>
+
+    <p>Manage your admission application here.</p>
+
+    <div class="card" th:if="${admission == null}">
+
+        <h2>Start Your Admission Journey</h2>
+
+        <p>You haven't submitted an application yet.</p>
+
+        <a href="/apply" class="button">Apply Now</a>
+
+    </div>
+
+    <div class="card" th:if="${admission != null}">
+
+        <h2>YOUR APPLICATION</h2>
+
+
+        <p>
+            Application ID:
+            <strong th:text="${admission.id}"></strong>
+        </p>
+
+        <p>
+            Course:
+            <strong th:text="${admission.course}"></strong>
+        </p>
+
+        <p>
+            Qualification:
+            <strong th:text="${admission.qualification}"></strong>
+        </p>
+
+        <p>
+            Marks:
+            <strong th:text="${admission.marks} + '%'"></strong>
+        </p>
+
+        <p>
+            Status:
+            <span class="status"
+                  th:text="${admission.status}"></span>
+        </p>
+
+        <p>
+            Submitted:
+            <span th:text="${admission.submittedAt}"></span>
+        </p>
+
+        <p>Your application status will be updated by the admission team.</p>
+
+        <div th:if="${admission.status == 'APPROVED'}">
+
+            <div th:if="${admission.feePaid}">
+                <h3>Admission Confirmed!</h3>
+                <p>Your fee payment has been completed.</p>
+
+                <a href="/admission-letter" class="button">
+                    View Admission Letter
+                </a>
+            </div>
+
+            <div th:if="${!admission.feePaid and paymentEnabled}">
+                <h3>Congratulations! Your application is approved.</h3>
+                <p>Fee payment is now open.</p>
+
+                <a href="/payment" class="button">
+                    Proceed to Fee Payment
+                </a>
+            </div>
+
+            <div th:if="${!admission.feePaid and !paymentEnabled}">
+                <h3>Congratulations! Your application is approved.</h3>
+                <p>
+                    Fee payment will be available when the admission
+                    team opens the payment window.
+                </p>
+            </div>
+
+        </div>
+
+    <p th:if="${param.submitted}">
+        Application submitted successfully!
+    </p>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AdMesh | College Admission Portal</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f8faff;
+            color: #172554;
+        }
+
+        /* NAVBAR */
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #2547c7;
+        }
+
+        .logo span {
+            color: #f59e0b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #334155;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #2547c7;
+        }
+
+        .login-btn {
+            background: #2547c7;
+            color: white !important;
+            padding: 12px 23px;
+            border-radius: 7px;
+        }
+
+        /* HERO SECTION */
+
+        .hero {
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(120deg, #eef3ff, #f8faff);
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #dce6ff;
+            color: #2547c7;
+            padding: 9px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+            color: #172554;
+        }
+
+        .hero h1 span {
+            color: #3155d9;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .primary-btn {
+            display: inline-block;
+            background: #2547c7;
+            color: white;
+            text-decoration: none;
+            padding: 15px 28px;
+            border-radius: 7px;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+
+        .secondary-btn {
+            display: inline-block;
+            border: 1px solid #2547c7;
+            color: #2547c7;
+            text-decoration: none;
+            padding: 15px 28px;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .hero-card {
+            background: white;
+            padding: 40px;
+            border-radius: 18px;
+            width: 350px;
+            box-shadow: 0 15px 40px rgba(37,71,199,0.12);
+        }
+
+        .hero-card h2 {
+            font-size: 23px;
+            margin-bottom: 25px;
+        }
+
+        .hero-card div {
+            padding: 17px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #475569;
+        }
+
+        .hero-card div:last-child {
+            border-bottom: none;
+        }
+
+        .hero-card strong {
+            color: #2547c7;
+            font-size: 19px;
+        }
+
+        /* SECTION COMMON */
+
+        section {
+            padding: 80px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading h2 {
+            font-size: 34px;
+            margin-bottom: 13px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* PROGRAMS */
+
+        .programs {
+            background: white;
+        }
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .program-card {
+            padding: 30px;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .program-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.07);
+        }
+
+        .program-card .icon {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .program-card h3 {
+            margin-bottom: 13px;
+        }
+
+        .program-card p {
+            color: #64748b;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        /* ADMISSION PROCESS */
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .process-card {
+            background: white;
+            padding: 27px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .number {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2547c7;
+            color: white;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            font-weight: bold;
+        }
+
+        .process-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .process-card p {
+            font-size: 14px;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        /* FEATURES */
+
+        .features {
+            background: white;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature-card {
+            padding: 25px;
+            background: #f8faff;
+            border-radius: 12px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #64748b;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+
+        .cta {
+            background: #2547c7;
+            color: white;
+            text-align: center;
+            padding: 75px 8%;
+        }
+
+        .cta h2 {
+            font-size: 34px;
+            margin-bottom: 18px;
+        }
+
+        .cta p {
+            margin-bottom: 28px;
+            color: #dbe5ff;
+        }
+
+        .cta a {
+            display: inline-block;
+            background: white;
+            color: #2547c7;
+            padding: 14px 28px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #111d3c;
+            color: white;
+            padding: 35px 8%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-top: 12px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-card {
+                width: 100%;
+            }
+
+            .program-grid,
+            .feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .process-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 600px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .program-grid,
+            .feature-grid,
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+
+    <div class="logo">Ad<span>Mesh</span></div>
+
+    <div class="nav-links">
+
+        <a href="#home">Home</a>
+        <a href="#programs">Programs</a>
+        <a href="#process">Admission Process</a>
+        <a href="#features">Features</a>
+
+        <a href="/login" class="login-btn">Login</a>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="tag">YOUR FUTURE STARTS HERE</div>
+
+        <h1>
+            Find Your Path.<br>
+            <span>Shape Your Future.</span>
+        </h1>
+
+        <p>
+            Discover the right academic opportunities and take
+            the next step towards your dreams. AdMesh makes your
+            college admission journey simple, transparent and
+            accessible.
+        </p>
+
+        <a href="/login" class="primary-btn">Apply for Admission</a>
+
+        <a href="#process" class="secondary-btn">Explore Process</a>
+
+    </div>
+
+
+    <div class="hero-card">
+
+        <h2>Your Admission Journey</h2>
+
+        <div>01 &nbsp; <strong>Register</strong><br> Create your applicant account</div>
+
+        <div>02 &nbsp; <strong>Apply</strong><br> Complete your application</div>
+
+        <div>03 &nbsp; <strong>Verify</strong><br> Submit required documents</div>
+
+        <div>04 &nbsp; <strong>Get Admitted</strong><br> Track your admission status</div>
+
+    </div>
+
+</div>
+
+
+<!-- PROGRAMS -->
+
+<section class="programs" id="programs">
+
+    <div class="section-heading">
+
+        <h2>Explore Our Programs</h2>
+
+        <p>Discover academic opportunities that match your ambitions.</p>
+
+    </div>
+
+
+    <div class="program-grid">
+
+        <div class="program-card">
+            <div class="icon">💻</div>
+            <h3>Computer Science</h3>
+            <p>Explore computing, software development, programming and emerging technologies.</p>
+        </div>
+
+        <div class="program-card">
+            <div class="icon">⚙️</div>
+            <h3>Engineering</h3>
+            <p>Build practical knowledge and technical skills to solve real-world challenges.</p>
+        </div>
+
+        <div class="program-card">
+            <div class="icon">📊</div>
+            <h3>Management</h3>
+            <p>Develop leadership, analytical and business management capabilities.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROCESS -->
+
+<section id="process">
+
+    <div class="section-heading">
+
+        <h2>How Admission Works</h2>
+
+        <p>A simple and organized process from application to admission.</p>
+
+    </div>
+
+
+    <div class="process-grid">
+
+        <div class="process-card">
+            <div class="number">1</div>
+            <h3>Create Account</h3>
+            <p>Register and create your applicant profile.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="number">2</div>
+            <h3>Submit Application</h3>
+            <p>Enter your academic and personal details.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="number">3</div>
+            <h3>Document Verification</h3>
+            <p>Upload documents for verification by administrators.</p>
+        </div>
+
+        <div class="process-card">
+            <div class="number">4</div>
+            <h3>Track Admission</h3>
+            <p>Check your application status and admission updates.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="features" id="features">
+
+    <div class="section-heading">
+
+        <h2>Everything in One Place</h2>
+
+        <p>Manage your admission journey through a single platform.</p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h3>📝 Online Application</h3>
+            <p>Complete your college admission application through an organized online form.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📁 Document Submission</h3>
+            <p>Upload essential academic documents for administrative verification.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📍 Application Tracking</h3>
+            <p>Monitor your admission progress and receive status updates.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🏆 Merit List</h3>
+            <p>View merit-based admission results and selection information.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>💳 Fee Management</h3>
+            <p>Access admission fee information and payment details.</p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📜 Admission Letter</h3>
+            <p>Access your admission confirmation and admission letter.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<div class="cta">
+
+    <h2>Ready to Begin Your Journey?</h2>
+
+    <p>Your next chapter starts with one application.</p>
+
+    <a href="/login">Get Started</a>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="logo">Ad<span>Mesh</span></div>
+
+    <p>Making college admissions simpler, smarter and more accessible.</p>
+
+    <p>© 2026 AdMesh. All Rights Reserved.</p>
+
+</footer>
+
+
+</body>
+</html>

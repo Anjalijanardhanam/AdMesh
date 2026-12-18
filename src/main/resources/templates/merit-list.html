@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>AdMesh | Merit List</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fb;
+            margin: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .container {
+            padding: 35px 5%;
+        }
+
+        table {
+            width: 100%;
+            background: white;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 16px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>AdMesh | Merit List</h2>
+</header>
+
+<div class="container">
+
+    <h1>Admission Merit List</h1>
+
+    <p>Approved applicants ranked according to their marks.</p>
+
+    <table>
+
+        <thead>
+        <tr>
+            <th>Rank</th>
+            <th>Applicant</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Marks</th>
+        </tr>
+        </thead>
+
+        <tbody>
+
+        <tr th:each="app, stat : ${meritList}">
+
+            <td th:text="${stat.count}"></td>
+
+            <td th:text="${app.applicant.fullName}"></td>
+
+            <td th:text="${app.applicant.email}"></td>
+
+            <td th:text="${app.course}"></td>
+
+            <td th:text="${app.marks} + '%'"></td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <p th:if="${#lists.isEmpty(meritList)}">
+        No approved applications available yet.
+    </p>
+
+    <br>
+
+    <a href="/admin/applications">Back to Applications</a>
+
+</div>
+
+</body>
+</html>

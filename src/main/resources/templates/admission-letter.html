@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>AdMesh | Admission Letter</title>
+
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background: #f2f5fb;
+            padding: 30px;
+        }
+
+        .letter {
+            max-width: 750px;
+            background: white;
+            margin: auto;
+            padding: 50px;
+            border: 2px solid #172554;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #172554;
+        }
+
+        .details {
+            margin-top: 35px;
+            line-height: 2;
+        }
+
+        button {
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .letter {
+                box-shadow: none;
+                border: 2px solid #172554;
+            }
+
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="letter">
+
+    <h1>AdMesh</h1>
+
+    <h2>ADMISSION CONFIRMATION LETTER</h2>
+
+    <hr>
+
+    <div class="details">
+
+        <p>Dear
+            <strong th:text="${user.fullName}"></strong>,
+        </p>
+
+        <p>
+            We are pleased to inform you that your admission application
+            has been approved.
+        </p>
+
+        <p>
+            You have been provisionally admitted to:
+            <strong th:text="${application.course}"></strong>
+        </p>
+
+        <p>
+            Application ID:
+            <strong th:text="${application.id}"></strong>
+        </p>
+
+        <p>
+            Admission Status:
+            <strong>APPROVED</strong>
+        </p>
+
+        <p>
+            Payment Status:
+            <strong>PAID</strong>
+        </p>
+
+        <br>
+
+        <p>Congratulations on your admission!</p>
+
+        <br>
+
+        <p>Regards,</p>
+
+        <strong>AdMesh Admission Administration</strong>
+
+    </div>
+
+    <br>
+
+    <button onclick="window.print()">
+        Download / Print Admission Letter
+    </button>
+
+</div>
+
+</body>
+</html>

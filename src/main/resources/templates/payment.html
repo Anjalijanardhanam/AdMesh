@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>AdMesh | Fee Payment</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .box {
+            background: white;
+            padding: 35px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px #00000012;
+        }
+
+        h1 { color: #172554; }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h1>Admission Fee Payment</h1>
+
+    <p>Congratulations! Your application has been approved.</p>
+
+    <p>Applicant:
+        <strong th:text="${admission.applicant.fullName}"></strong>
+    </p>
+
+    <p>Course:
+        <strong th:text="${admission.course}"></strong>
+    </p>
+
+    <h3>Demonstration Payment</h3>
+
+    <p>This is a simulated payment for project demonstration.</p>
+
+    <form th:action="@{/payment/demo}" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button type="submit">Complete Demo Payment</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>AdMesh | Admin Applications</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fb;
+            margin: 0;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 20px 5%;
+        }
+
+        .container {
+            padding: 30px 5%;
+        }
+
+        .card, .stats-card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #00000010;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+        }
+
+        .stats-card h2 {
+            color: #2563eb;
+        }
+
+        select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 10px 18px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .status {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .payment-enabled {
+            color: green;
+            font-weight: bold;
+        }
+
+        .payment-disabled {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>AdMesh | Admin Panel</h2>
+</header>
+
+<div class="container">
+    <h1>Admin Dashboard</h1>
+
+    <div class="stats">
+
+        <div class="stats-card">
+            <h3>Approved Applications</h3>
+            <h2 th:text="${approvedCount}"></h2>
+        </div>
+
+        <div class="stats-card">
+            <h3>Payments Received</h3>
+            <h2 th:text="${paidCount}"></h2>
+        </div>
+
+        <div class="stats-card">
+            <h3>Pending Payments</h3>
+            <h2 th:text="${pendingPaymentCount}"></h2>
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <h2>Fee Payment Management</h2>
+
+        <p>
+            Payment Status:
+            <span th:if="${paymentEnabled}" class="payment-enabled">
+            ENABLED
+        </span>
+
+            <span th:unless="${paymentEnabled}" class="payment-disabled">
+            DISABLED
+        </span>
+        </p>
+
+        <form th:if="${!paymentEnabled}"
+              th:action="@{/admin/payment/enable}"
+              method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit">Enable Payment for All</button>
+        </form>
+
+        <form th:if="${paymentEnabled}"
+              th:action="@{/admin/payment/disable}"
+              method="post">
+
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+
+            <button type="submit">Disable Payments</button>
+        </form>
+
+    </div>
+    <input type="hidden"
+           th:name="${_csrf.parameterName}"
+           th:value="${_csrf.token}">
+
+    <h1>Admission Applications
+        <p>
+            <a href="/admin/merit-list"
+               style="color:#2563eb;font-weight:bold;">
+                View Generated Merit List →
+            </a>
+        </p>
+    </h1>
+
+    <div th:if="${#lists.isEmpty(applications)}">
+        <p>No applications have been submitted yet.</p>
+    </div>
+
+    <div class="card" th:each="app : ${applications}">
+
+        <h2 th:text="${app.applicant.fullName}"></h2>
+
+        <p>
+            Email:
+            <span th:text="${app.applicant.email}"></span>
+        </p>
+
+        <p>
+            Phone:
+            <span th:text="${app.applicant.phone}"></span>
+        </p>
+
+        <p>
+            Application ID:
+            <span th:text="${app.id}"></span>
+        </p>
+
+        <p>
+            Course:
+            <span th:text="${app.course}"></span>
+        </p>
+
+        <p>
+            Qualification:
+            <span th:text="${app.qualification}"></span>
+        </p>
+
+        <p>
+            Marks:
+            <span th:text="${app.marks} + '%'"></span>
+        </p>
+
+        <p>
+            Personal Statement:
+            <span th:text="${app.statement}"></span>
+        </p>
+
+        <p>
+            Uploaded Document:
+            <strong th:text="${app.documentFileName}"></strong>
+        </p>
+
+        <a th:href="@{/admin/documents/{id}(id=${app.id})}"
+           style="color:#2563eb"
+           target="_blank">
+            Download Document
+        </a>
+
+        <p>
+            Current Status:
+            <span class="status" th:text="${app.status}"></span>
+        </p>
+
+        <form th:action="@{/admin/applications/{id}/status(id=${app.id})}"
+              method="post">
+
+            <select name="status" required>
+
+                <option value="UNDER_REVIEW">Under Review</option>
+
+                <option value="DOCUMENT_VERIFIED">
+                    Document Verified
+                </option>
+
+                <option value="APPROVED">Approved</option>
+
+                <option value="REJECTED">Rejected</option>
+
+            </select>
+
+            <button type="submit">Update Status</button>
+
+        </form>
+
+    </div>
+
+    <form th:action="@{/logout}" method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <button type="submit">Logout</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
